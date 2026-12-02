@@ -156,10 +156,9 @@ the natural numbers from 0 to 9.
 -/
 
 def IntToNat (m : ℤ) : ℕ :=
-  if m ≥ 0 then (2 * m).toNat else sorry
+  if m ≥ 0 then (2 * m).toNat else (-2*(m + 1) + 1).toNat
 
--- #eval (List.range 10).map (IntToNat ∘ NatToInt)
-
+#eval (List.range 10).map (IntToNat ∘ NatToInt)
 
 /-!
 To check that `IntToNat (NatToInt n) = n`, we split into the even and odd cases using the
@@ -195,7 +194,7 @@ example : ℕ ≃ ℤ where
       grind
     · simp [h]
       dsimp [IntToNat]
-      sorry
+      grind
   right_inv := by
     dsimp [RightInverse, LeftInverse]
     sorry
