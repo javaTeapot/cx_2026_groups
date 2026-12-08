@@ -247,6 +247,8 @@ example : ℤ ≃ EvenInts where
   toFun := IntToEven
   invFun := EvenToInt
   left_inv := by
+    dsimp [LeftInverse]
+    grind
     -- Try some `dsimp`s to unfold the definitions.
     -- Then use the `grind` tactic to complete this part of the proof.
     sorry
