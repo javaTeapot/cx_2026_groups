@@ -67,7 +67,7 @@ evaluations return `true`.
 -/
 
 def A₁ : Finset (Finset ℕ) :=
-  {∅, {1, 2, 4, 5}, {4, 5, 6}}
+  {{1, 2, 3}, {4, 5, 6}}
 
 #eval decide (A₁.biUnion id = S)
 #eval decide (S.card = ∑ B ∈ A₁, B.card)

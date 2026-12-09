@@ -47,7 +47,9 @@ Prove that $`-22` is an even number
 -/
 
 example : Even (-22) := by
-  sorry
+  change ∃ r, -22 = r + r
+  use -11
+  norm_num
   done
 
 /-!
@@ -60,7 +62,9 @@ Show that if $`n` is an even integer, then so is $`n + 6`.  For this, you can us
 example (n : ℤ) : Even n → Even (n + 6) := by
   intro h
   obtain ⟨r, hr⟩ := h
-  sorry
+  use r+3
+  rw [hr]
+  ring
   done
 
 /-!
@@ -90,7 +94,7 @@ $`n + 6`?
 
 example (n : ℤ) : n ∈ EvenSet → EvenSet (n + 6) := by
   intro h
-  sorry
+  obtain ⟨r, hr⟩ := h
 
 /-!
 Finally, we introduce the _type_ of even integers.
@@ -217,7 +221,8 @@ Complete the proof below that `add` is commutative. Take inspiration from the pr
 -/
 
 example (n m : EvenInts) : add n m = add m n := by
-  sorry
+  apply Subtype.ext
+  change 
   done
 
 end cx_2026
